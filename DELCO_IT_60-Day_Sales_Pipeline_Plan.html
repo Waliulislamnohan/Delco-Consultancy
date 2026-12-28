@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>60-Day Sales Pipeline Development Plan — DELCO IT</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <!-- Load Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            slateDark: '#0b1120',
+            cardDark: '#131c31',
+            borderDark: '#23304d',
+            accentEmerald: '#10b981',
+            accentLime: '#84cc16',
+            accentAmber: '#f59e0b',
+            accentBlue: '#3b82f6',
+            accentCoral: '#ef4444'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Smooth slide transitions & custom polish */
+    body {
+      background-color: #0b1120;
+      color: #f8fafc;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+    .slide {
+      display: none;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+    .slide.active {
+      display: flex;
+      opacity: 1;
+      transform: translateY(0);
+      animation: fadeSlideIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    /* Interactive SVG Market Bubble Styles */
+    .market-bubble {
+      cursor: pointer;
+      transition: transform 0.25s ease, filter 0.25s ease, stroke-width 0.25s ease;
+      transform-origin: center;
+    }
+    .market-bubble:hover {
+      filter: brightness(1.08) drop-shadow(0 0 12px rgba(255,255,255,0.28));
+    }
+    .market-bubble.selected {
+      stroke: #ffffff !important;
+      stroke-width: 3.5px !important;
+      filter: brightness(1.12) drop-shadow(0 0 16px rgba(16, 185, 129, 0.55));
+    }
+    /* Subtle scrollbar for slide content on small screens */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0b1120; }
+    ::-webkit-scrollbar-thumb { background: #23304d; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #3b82f6; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-emerald-500/30 selection:text-emerald-200">
+
+  <!-- Top Progress & Header Bar -->
+  <header class="w-full bg-slateDark/90 backdrop-blur border-b border-borderDark sticky top-0 z-50">
+    <!-- Progress Bar -->
+    <div class="w-full h-1 bg-slate-800">
+      <div id="progressBar" class="h-full bg-gradient-to-r from-emerald-400 via-blue-500 to-amber-400 transition-all duration-300" style="width: 12.5%;"></div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 min-w-0">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 font-bold text-sm shrink-0">D</span>
+        <div class="truncate">
+          <div class="text-xs font-semibold tracking-wider uppercase text-emerald-400">DELCO IT • Executive BD Deck</div>
+          <div class="text-xs text-slate-400 truncate">60-Day Sales Pipeline Development Plan</div>
+        </div>
+      </div>
+
+      <!-- Slide Counter & Quick Keyboard Hint -->
+      <div class="flex items-center gap-3 shrink-0">
+        <span class="hidden sm:inline-block text-xs text-slate-500">Use ← / → keys</span>
+        <span id="slideCounter" class="px-3 py-1 rounded-full bg-cardDark border border-borderDark text-xs font-semibold text-slate-200">1 / 8</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Slide Stage -->
+  <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex flex-col justify-center">
+
+    <!-- ==================== SLIDE 1: TITLE SLIDE ==================== -->
+    <section class="slide active flex-col justify-center min-h-[68vh]" data-slide="0">
+      <div class="relative rounded-3xl bg-gradient-to-br from-cardDark via-[#0f172a] to-[#0b1526] border border-borderDark p-8 sm:p-12 lg:p-16 overflow-hidden shadow-2xl">
+        <!-- Decorative Ambient Glows -->
+        <div class="absolute -top-24 -right-24 w-80 h-80 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-80 h-80 bg-blue-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-4xl">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-semibold tracking-wide uppercase mb-6">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            Prepared for Eshrak Protik • Co-founder & Business Head, DELCO IT
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight text-white mb-5">
+            60-Day Sales Pipeline <span class="bg-gradient-to-r from-emerald-400 via-teal-300 to-blue-400 bg-clip-text text-transparent">Development Plan</span>
+          </h1>
+
+          <p class="text-lg sm:text-2xl text-slate-300 font-light leading-relaxed mb-8 max-w-3xl">
+            From Generic Dev-Shop Outsourcing to <strong class="text-white font-semibold">Revenue-as-a-Service (RaaS)</strong>, Weekly Iterative Sprints & Advisory-Led Growth.
+          </p>
+
+          <!-- Author & Links Bar -->
+          <div class="pt-8 border-t border-borderDark/80 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+            <div>
+              <div class="text-xs uppercase tracking-wider text-slate-400 mb-1">Prepared By</div>
+              <div class="text-lg font-bold text-white">MD Waliul Islam Nohan</div>
+              <div class="text-xs text-slate-400">Technical Due Diligence & GTM Strategist</div>
+            </div>
+
+            <div class="flex flex-wrap gap-2.5">
+              <a href="https://waliulislamnohan.github.io" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 border border-slate-600/60 text-xs font-medium text-white transition">
+                <span>Portfolio</span>
+                <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>
+              </a>
+              <a href="https://chipper-crepe-c484ce.netlify.app" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 border border-slate-600/60 text-xs font-medium text-white transition">
+                <span>VC Directory</span>
+                <svg class="w-3.5 h-3.5 text-blue-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>
+              </a>
+              <a href="https://winconsultation.netlify.app" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 border border-slate-600/60 text-xs font-medium text-white transition">
+                <span>IT Partner Network</span>
+                <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+<!-- SLIDE 2: MARKET ROADMAP -->
+<style>#mk{--card:#131c31;--line:#23304d;--mute:#a7b4c8;--acc:#34d399}
+#mk h2{font-size:clamp(22px,3vw,32px);font-weight:800;line-height:1.2;margin-bottom:6px}
+#mk h3{font-size:19px;font-weight:700;margin-bottom:10px}
+#mk p{color:var(--mute);margin-bottom:10px;font-size:14px}
+#mk b{color:#f8fafc}
+#mk .bar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+#mk button{font-weight:600;font-size:13px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+#mk button[aria-pressed="true"]{border-color:var(--acc);color:var(--acc)}
+#mk .grid{grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:860px){#mk .grid{grid-template-columns:minmax(0,1fr)}}
+#mk canvas{width:100%;aspect-ratio:920/500;display:block;cursor:pointer}
+#mk aside{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}</style>
+<section class="slide flex-col" data-slide="1" id="mk">
+<h2>Services pay the bills now. Our own product comes next.</h2>
+<p>DELCO IT’s long-run goal is to own a B2B or B2C product, not only sell services.</p>
+<div class="bar" role="group" aria-label="Time horizon">
+<button data-mode="now" aria-pressed="false">Days 1–60: sell services</button>
+<button data-mode="later" aria-pressed="true">Long run: own products</button>
+</div>
+<div class="grid">
+<div>
+<canvas id="mk_c" role="img" aria-label="Market circles. International market holds B2C and B2B products. Beyond borders holds government projects, which hold deshi non-IT companies and a B2B product."></canvas>
+<p>Circle sizes are illustrative, not market-size figures.</p>
+<div class="bar" id="mk_pick" role="group" aria-label="Select a market"></div>
+</div>
+<aside aria-live="polite"><h3 id="mk_t"></h3><p id="mk_d"></p><p><b id="mk_k"></b><br><span id="mk_v"></span></p></aside>
+</div>
+
+</section>
+
+    <!-- ==================== SLIDE 3: THE OFFER SHIFT (RaaS) ==================== -->
+    <section class="slide flex-col gap-5" data-slide="2">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-widest text-blue-400">Productized Positioning</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">The Offer Shift: Revenue-as-a-Service (RaaS)</h2>
+        <p class="text-sm text-slate-400 mt-1">Click any card to expand deliverables and why buyers say yes faster.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Offer 1 -->
+        <div class="offer-card cursor-pointer rounded-2xl bg-cardDark border border-borderDark hover:border-emerald-500/60 p-6 transition shadow-lg" onclick="toggleOffer(this)">
+          <div class="flex items-start justify-between gap-3">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 font-bold">01</div>
+            <span class="text-xs text-slate-400 toggle-indicator">+ Expand</span>
+          </div>
+          <h3 class="text-lg font-bold text-white mt-4">GTM & Decision Systems</h3>
+          <p class="text-sm text-slate-300 mt-1.5">Shifting from generic branding/dev to revenue-generating funnels and data-driven workflows.</p>
+          <div class="offer-details hidden mt-4 pt-4 border-t border-borderDark text-xs text-slate-300 space-y-1.5">
+            <p><strong class="text-emerald-300">Why it wins:</strong> Founders stop cutting marketing budgets when IT ties directly to pipeline and revenue.</p>
+            <p><strong class="text-white">DELCO Stack:</strong> Conversion web builds, AI workflow automation, explainer video & analytics.</p>
+          </div>
+        </div>
+
+        <!-- Offer 2 -->
+        <div class="offer-card cursor-pointer rounded-2xl bg-cardDark border border-borderDark hover:border-amber-500/60 p-6 transition shadow-lg" onclick="toggleOffer(this)">
+          <div class="flex items-start justify-between gap-3">
+            <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 font-bold">02</div>
+            <span class="text-xs text-slate-400 toggle-indicator">+ Expand</span>
+          </div>
+          <h3 class="text-lg font-bold text-white mt-4">Weekly Iterative Sprints</h3>
+          <p class="text-sm text-slate-300 mt-1.5">Risk-reversed delivery where clients approve work week-by-week rather than signing bloated upfront contracts.</p>
+          <div class="offer-details hidden mt-4 pt-4 border-t border-borderDark text-xs text-slate-300 space-y-1.5">
+            <p><strong class="text-amber-300">Sales Hook:</strong> <em>“Like this week's work? Keep it and continue. If not, stop with zero lock-in.”</em></p>
+            <p><strong class="text-white">Impact:</strong> Cuts sales cycles drastically for hesitant international buyers.</p>
+          </div>
+        </div>
+
+        <!-- Offer 3 -->
+        <div class="offer-card cursor-pointer rounded-2xl bg-cardDark border border-borderDark hover:border-blue-500/60 p-6 transition shadow-lg" onclick="toggleOffer(this)">
+          <div class="flex items-start justify-between gap-3">
+            <div class="w-10 h-10 rounded-xl bg-blue-500/15 border border-blue-500/30 flex items-center justify-center text-blue-400 font-bold">03</div>
+            <span class="text-xs text-slate-400 toggle-indicator">+ Expand</span>
+          </div>
+          <h3 class="text-lg font-bold text-white mt-4">Forward-Deployed Engineer (FDE) Pods</h3>
+          <p class="text-sm text-slate-300 mt-1.5">Hourly/daily embedded engineers who diagnose, iterate, fix, and deploy directly inside a client's stack.</p>
+          <div class="offer-details hidden mt-4 pt-4 border-t border-borderDark text-xs text-slate-300 space-y-1.5">
+            <p><strong class="text-blue-300">Monetization:</strong> High-utilization day/hour rate card using DELCO IT's existing engineering bench.</p>
+            <p><strong class="text-white">Ideal For:</strong> Scaling startups & partner agencies needing rapid technical execution.</p>
+          </div>
+        </div>
+
+        <!-- Offer 4 -->
+        <div class="offer-card cursor-pointer rounded-2xl bg-cardDark border border-borderDark hover:border-rose-500/60 p-6 transition shadow-lg" onclick="toggleOffer(this)">
+          <div class="flex items-start justify-between gap-3">
+            <div class="w-10 h-10 rounded-xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center text-rose-400 font-bold">04</div>
+            <span class="text-xs text-slate-400 toggle-indicator">+ Expand</span>
+          </div>
+          <h3 class="text-lg font-bold text-white mt-4">AI Cleanup & Technical Due Diligence</h3>
+          <p class="text-sm text-slate-300 mt-1.5">Auditing, rescuing, and stabilizing fragile AI-generated codebases for startups and investors.</p>
+          <div class="offer-details hidden mt-4 pt-4 border-t border-borderDark text-xs text-slate-300 space-y-1.5">
+            <p><strong class="text-rose-300">Market Reality:</strong> Investors need objective product verification before funding checks clear.</p>
+            <p><strong class="text-white">Upsell Path:</strong> Audit report naturally converts into a multi-week stabilization retainer.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 4: 1. SALES CHANNELS ==================== -->
+    <section class="slide flex-col gap-5" data-slide="3">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-widest text-emerald-400">Section 01</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Sales Channels: Where Clients Come From</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="rounded-2xl bg-cardDark border border-borderDark hover:border-emerald-500/60 p-5 flex flex-col justify-between transition">
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-emerald-400 mb-2">Warm Trust</div>
+            <h3 class="text-base font-bold text-white mb-2">VC & Founder Network</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">Direct investor & founder referrals tapped through my existing VC directory for technical due diligence, AI cleanup, and funded builds.</p>
+          </div>
+          <a href="https://chipper-crepe-c484ce.netlify.app" target="_blank" rel="noopener noreferrer" class="mt-4 pt-3 border-t border-borderDark text-xs text-emerald-300 hover:underline inline-flex items-center gap-1">
+            View VC Directory →
+          </a>
+        </div>
+
+        <div class="rounded-2xl bg-cardDark border border-borderDark hover:border-amber-500/60 p-5 flex flex-col justify-between transition">
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-amber-400 mb-2">B2B Leverage</div>
+            <h3 class="text-base font-bold text-white mb-2">IT Partner / Reseller Network</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">Connected BD IT firms and peer agencies providing overflow capacity, co-bidding on larger deals, and white-label FDE placements.</p>
+          </div>
+          <a href="https://winconsultation.netlify.app" target="_blank" rel="noopener noreferrer" class="mt-4 pt-3 border-t border-borderDark text-xs text-amber-300 hover:underline inline-flex items-center gap-1">
+            View Partner Network →
+          </a>
+        </div>
+
+        <div class="rounded-2xl bg-cardDark border border-borderDark hover:border-blue-500/60 p-5 flex flex-col justify-between transition">
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-blue-400 mb-2">Outbound Engine</div>
+            <h3 class="text-base font-bold text-white mb-2">Signal-Based Outbound</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">Catching newly launched or scaling product teams on <strong>LinkedIn Sales Navigator, Product Hunt, AppSumo, and Futurepedia.io</strong> right when they need GTM or engineering stability.</p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-borderDark text-[11px] text-slate-400">Trigger-Driven Prospecting</div>
+        </div>
+
+        <div class="rounded-2xl bg-cardDark border border-borderDark hover:border-purple-500/60 p-5 flex flex-col justify-between transition">
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-purple-400 mb-2">Inbound Proof</div>
+            <h3 class="text-base font-bold text-white mb-2">Creative Proof Distribution</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">Short-form video teardowns and live POC demos published on <strong>LinkedIn, YouTube, and X</strong>—turning technical wins into inbound authority.</p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-borderDark text-[11px] text-slate-400">Show, Don't Cold Pitch</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 5: 2. TARGET INDUSTRIES & NICHES ==================== -->
+    <section class="slide flex-col gap-5" data-slide="4">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Section 02</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Target Industries & Niches (Who & Why)</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <div class="rounded-2xl bg-cardDark border border-borderDark p-6 flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 text-xs font-semibold mb-4">UK • USA • UAE • AUS</span>
+            <h3 class="text-xl font-bold text-white mb-2">Seed–Series A Startups & Investors</h3>
+            <p class="text-sm text-slate-300 leading-relaxed mb-4">Many face fragile “AI junk” prototypes that break under real users, or need investor-ready MVP stabilization fast.</p>
+          </div>
+          <div class="rounded-xl bg-slate-900/70 border border-borderDark p-3 text-xs text-emerald-300 font-medium">
+            Core Fit: Technical Due Diligence, AI Cleanup & Weekly Iterative Sprints
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-cardDark border border-borderDark p-6 flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-blue-500/15 text-blue-300 text-xs font-semibold mb-4">Global Product-Led</span>
+            <h3 class="text-xl font-bold text-white mb-2">B2B SaaS & Software Teams</h3>
+            <p class="text-sm text-slate-300 leading-relaxed mb-4">Launching on Product Hunt, AppSumo, or AI directories creates urgent needs for conversion funnels, explainer videos, and rapid feature fixes.</p>
+          </div>
+          <div class="rounded-xl bg-slate-900/70 border border-borderDark p-3 text-xs text-blue-300 font-medium">
+            Core Fit: GTM Systems, Explainer Video & FDE Pods
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-cardDark border border-borderDark p-6 flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-amber-500/15 text-amber-300 text-xs font-semibold mb-4">Advisory Trust</span>
+            <h3 class="text-xl font-bold text-white mb-2">Compliance & Ops-Heavy Non-IT</h3>
+            <p class="text-sm text-slate-300 leading-relaxed mb-4">Traditional enterprises facing regulatory, reporting, or policy bottlenecks (e.g., carbon footprint tracking converted into carbon credits).</p>
+          </div>
+          <div class="rounded-xl bg-slate-900/70 border border-borderDark p-3 text-xs text-amber-300 font-medium">
+            Core Fit: Outcome-Driven Custom Tech & AI Automation
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 6: 3. IDENTIFYING, RESEARCHING & APPROACHING ==================== -->
+    <section class="slide flex-col gap-5" data-slide="5">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-widest text-blue-400">Section 03</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Identifying, Researching & Approaching Clients</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 relative">
+        <div class="rounded-2xl bg-cardDark border border-borderDark p-6 relative">
+          <div class="text-xs font-bold uppercase tracking-wider text-emerald-400 mb-2">Step 01 • Identify</div>
+          <h3 class="text-lg font-bold text-white mb-2">Signal Scouting</h3>
+          <p class="text-sm text-slate-300 leading-relaxed mb-4">Weekly sweep of Product Hunt launches, AppSumo deals, Futurepedia listings, funded rounds, and VC portfolio gaps.</p>
+          <div class="text-xs text-slate-400 bg-slate-900/60 p-3 rounded-xl border border-borderDark">
+            Output: Verified, trigger-tagged account list with active buying signals.
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-cardDark border border-borderDark p-6 relative">
+          <div class="text-xs font-bold uppercase tracking-wider text-amber-400 mb-2">Step 02 • Research</div>
+          <h3 class="text-lg font-bold text-white mb-2">10-Minute Diagnostic</h3>
+          <p class="text-sm text-slate-300 leading-relaxed mb-4">Audit one visible bottleneck before outreach: broken conversion flow, weak GTM positioning, AI instability, or manual compliance work.</p>
+          <div class="text-xs text-slate-400 bg-slate-900/60 p-3 rounded-xl border border-borderDark">
+            Output: Specific problem note—zero generic fluff.
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-cardDark border border-borderDark p-6 relative">
+          <div class="text-xs font-bold uppercase tracking-wider text-blue-400 mb-2">Step 03 • Approach</div>
+          <h3 class="text-lg font-bold text-white mb-2">Advisory-First Micro-POC</h3>
+          <p class="text-sm text-slate-300 leading-relaxed mb-4">Never open with “we are an IT agency.” Lead with a concrete observation or short creative Proof of Concept built by DELCO IT's team.</p>
+          <div class="text-xs text-emerald-300 bg-emerald-500/10 p-3 rounded-xl border border-emerald-500/30">
+            Positioning: Technical Advisor solving a revenue or risk bottleneck.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 7: 4. LEAD GEN & CONVERSION FUNNEL ==================== -->
+    <section class="slide flex-col gap-5" data-slide="6">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-widest text-emerald-400">Section 04</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Lead Generation & Conversion Funnel</h2>
+      </div>
+
+      <div class="flex flex-col gap-3 max-w-4xl mx-auto w-full">
+        <div class="w-full rounded-2xl bg-gradient-to-r from-emerald-600/25 to-emerald-500/10 border border-emerald-500/40 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-300">1. Top of Funnel • Lead Gen</span>
+            <h3 class="text-base sm:text-lg font-bold text-white">Warm Intros & Signal-Based Micro-POC Teardowns</h3>
+          </div>
+          <span class="text-xs text-slate-200 bg-slate-900/60 px-3 py-1.5 rounded-lg border border-borderDark shrink-0">Goal: Book Diagnostic Calls</span>
+        </div>
+
+        <div class="w-[92%] mx-auto rounded-2xl bg-gradient-to-r from-blue-600/25 to-blue-500/10 border border-blue-500/40 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-blue-300">2. Discovery • Qualification</span>
+            <h3 class="text-base sm:text-lg font-bold text-white">15–20 Min Problem-Diagnosis Call</h3>
+          </div>
+          <span class="text-xs text-slate-200 bg-slate-900/60 px-3 py-1.5 rounded-lg border border-borderDark shrink-0">Map to Sprint, FDE, GTM, or Audit</span>
+        </div>
+
+        <div class="w-[84%] mx-auto rounded-2xl bg-gradient-to-r from-amber-600/25 to-amber-500/10 border border-amber-500/40 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-300">3. Conversion • Risk Reversal</span>
+            <h3 class="text-base sm:text-lg font-bold text-white">“Week-1 Trial” / Scoped Audit / FDE Day-Rate</h3>
+          </div>
+          <span class="text-xs text-slate-200 bg-slate-900/60 px-3 py-1.5 rounded-lg border border-borderDark shrink-0">Remove Buyer Hesitation</span>
+        </div>
+
+        <div class="w-[76%] mx-auto rounded-2xl bg-gradient-to-r from-purple-600/25 to-purple-500/10 border border-purple-500/40 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-purple-300">4. Expansion • Retention</span>
+            <h3 class="text-base sm:text-lg font-bold text-white">Dedicated CRM & Weekly Milestone Upsells</h3>
+          </div>
+          <span class="text-xs text-slate-200 bg-slate-900/60 px-3 py-1.5 rounded-lg border border-borderDark shrink-0">Full Build + Video + AI Retainers</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 8: 5. 60-DAY EXECUTION ROADMAP & KPIs ==================== -->
+    <section class="slide flex-col gap-5" data-slide="7">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Section 05</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">60-Day Execution Roadmap (8 Weeks)</h2>
+        </div>
+        <span class="text-xs text-slate-400">Click a phase tab to inspect deliverables</span>
+      </div>
+
+      <!-- Interactive Week Tabs -->
+      <div class="flex flex-wrap gap-2">
+        <button class="week-tab active px-4 py-2 rounded-xl text-xs font-bold bg-emerald-500 text-slate-950 transition" data-week="w1">Week 1</button>
+        <button class="week-tab px-4 py-2 rounded-xl text-xs font-bold bg-cardDark text-slate-300 border border-borderDark hover:border-emerald-500/50 transition" data-week="w2">Week 2</button>
+        <button class="week-tab px-4 py-2 rounded-xl text-xs font-bold bg-cardDark text-slate-300 border border-borderDark hover:border-emerald-500/50 transition" data-week="w34">Weeks 3–4</button>
+        <button class="week-tab px-4 py-2 rounded-xl text-xs font-bold bg-cardDark text-slate-300 border border-borderDark hover:border-emerald-500/50 transition" data-week="w56">Weeks 5–6</button>
+        <button class="week-tab px-4 py-2 rounded-xl text-xs font-bold bg-cardDark text-slate-300 border border-borderDark hover:border-emerald-500/50 transition" data-week="w78">Weeks 7–8</button>
+      </div>
+
+      <!-- Active Week Detail Card -->
+      <div class="rounded-2xl bg-cardDark border border-borderDark p-6 shadow-xl">
+        <div id="weekPhaseLabel" class="text-xs font-bold uppercase tracking-wider text-emerald-400 mb-1">Week 1 • Alignment & Access</div>
+        <h3 id="weekTitle" class="text-xl font-bold text-white mb-2">Confirm Authority, ICP & Core Capacity</h3>
+        <p id="weekDesc" class="text-sm text-slate-300 leading-relaxed">
+          Align with leadership on target ICP, decision-making authority, pricing boundaries, CRM access, and DELCO IT's hero delivery capacity so execution moves without friction.
+        </p>
+      </div>
+
+      <!-- KPI Summary Strip -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+        <div class="rounded-xl bg-slate-900/90 border border-borderDark p-4 text-center">
+          <div class="text-xl sm:text-2xl font-extrabold text-emerald-400">120–150</div>
+          <div class="text-[11px] text-slate-400 mt-1">Target Accounts Researched</div>
+        </div>
+        <div class="rounded-xl bg-slate-900/90 border border-borderDark p-4 text-center">
+          <div class="text-xl sm:text-2xl font-extrabold text-blue-400">100+</div>
+          <div class="text-[11px] text-slate-400 mt-1">Advisory Touches & Intros</div>
+        </div>
+        <div class="rounded-xl bg-slate-900/90 border border-borderDark p-4 text-center">
+          <div class="text-xl sm:text-2xl font-extrabold text-amber-400">15–20</div>
+          <div class="text-[11px] text-slate-400 mt-1">Diagnostic Calls Booked</div>
+        </div>
+        <div class="rounded-xl bg-slate-900/90 border border-borderDark p-4 text-center">
+          <div class="text-xl sm:text-2xl font-extrabold text-purple-400">6–10</div>
+          <div class="text-[11px] text-slate-400 mt-1">Proposals / Pilots Sent</div>
+        </div>
+        <div class="rounded-xl bg-slate-900/90 border border-emerald-500/40 p-4 text-center col-span-2 sm:col-span-1">
+          <div class="text-xl sm:text-2xl font-extrabold text-white">2–4</div>
+          <div class="text-[11px] text-emerald-300 mt-1">Paying Pilot / Retainer Wins</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom Navigation Bar -->
+  <footer class="w-full bg-slateDark/95 backdrop-blur border-t border-borderDark sticky bottom-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-4">
+      <button id="prevBtn" onclick="changeSlide(-1)" class="px-4 py-2 rounded-xl bg-cardDark hover:bg-slate-800 border border-borderDark text-xs sm:text-sm font-semibold text-white disabled:opacity-40 disabled:cursor-not-allowed transition">
+        ← Previous
+      </button>
+
+      <!-- Clickable Dots -->
+      <div id="dotsContainer" class="flex items-center gap-2 overflow-x-auto py-1"></div>
+
+      <button id="nextBtn" onclick="changeSlide(1)" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-xs sm:text-sm font-bold text-slate-950 disabled:opacity-40 disabled:cursor-not-allowed transition">
+        Next →
+      </button>
+    </div>
+  </footer>
+
+  <!-- Interactive Deck Script -->
+  <script>
+    const slides = document.querySelectorAll('.slide');
+    const totalSlides = slides.length;
+    let currentSlide = 0;
+
+    // Build clickable navigation dots
+    const dotsContainer = document.getElementById('dotsContainer');
+    for (let i = 0; i < totalSlides; i++) {
+      const dot = document.createElement('button');
+      dot.className = 'w-2.5 h-2.5 rounded-full transition-all duration-300 ' + (i === 0 ? 'bg-emerald-400 w-7' : 'bg-slate-600 hover:bg-slate-400');
+      dot.setAttribute('aria-label', `Go to slide ${i + 1}`);
+      dot.onclick = () => goToSlide(i);
+      dotsContainer.appendChild(dot);
+    }
+
+    function updateSlideUI() {
+      slides.forEach((s, idx) => s.classList.toggle('active', idx === currentSlide));
+      document.getElementById('slideCounter').textContent = `${currentSlide + 1} / ${totalSlides}`;
+      document.getElementById('progressBar').style.width = `${((currentSlide + 1) / totalSlides) * 100}%`;
+      document.getElementById('prevBtn').disabled = currentSlide === 0;
+      document.getElementById('nextBtn').disabled = currentSlide === totalSlides - 1;
+
+      Array.from(dotsContainer.children).forEach((dot, idx) => {
+        dot.className = 'h-2.5 rounded-full transition-all duration-300 ' + (idx === currentSlide ? 'bg-emerald-400 w-7' : 'bg-slate-600 hover:bg-slate-400 w-2.5');
+      });
+    }
+
+    function goToSlide(index) {
+      if (index < 0 || index >= totalSlides) return;
+      currentSlide = index;
+      updateSlideUI();
+    }
+
+    function changeSlide(delta) {
+      goToSlide(currentSlide + delta);
+    }
+
+    // Keyboard navigation
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') changeSlide(1);
+      if (e.key === 'ArrowLeft') changeSlide(-1);
+    });
+
+(() => {
+
+// id, name, x, y, r, colour, label lines, label y, is own product
+const C=[
+['intl','International market',205,215,182,'#77d646',['International','market'],100,0],
+['b2c','B2C product',155,272,95,'#fde059',['Our B2C','product'],268,1],
+['b2b','International B2B product',285,222,78,'#fba955',['Our B2B','product'],205,1],
+['beyond','Beyond borders',660,250,245,'#00bd56',['Beyond borders'],45,0],
+['govt','Government projects',660,312,168,'#fde059',['Govt project'],185,0],
+['deshi','Deshi non-IT companies',665,355,120,'#f9735f',['Deshi non-IT','companies'],290,0],
+['local','Local B2B product',665,398,68,'#fba955',['Our B2B','product'],393,1]];
+const I={
+intl:['Sell abroad with sharp, small offers','Startups and software teams in the UK, USA, UAE and Australia.','Weekly sprints, FDE pods, AI cleanup and due diligence.','Note which problems clients keep paying to fix.'],
+b2c:['A consumer product of our own','We own the users, the pricing and the distribution.','Client work in video, funnels and apps builds the skills.','Test one idea with a waitlist before building it.'],
+b2b:['A software product for global teams','Recurring revenue that doesn’t depend on billable hours.','Audit and FDE work shows where teams struggle.','Turn a tool we rebuild for several clients into a product.'],
+beyond:['The wider market past our borders','Room to grow without competing only on local price.','Warm VC and partner intros plus signal-based outreach.','Take a proven product to new countries.'],
+govt:['Government projects','Longer buying cycles, so they shouldn’t carry the 60-day targets.','Explore through IT partners and co-bidding.','Bid with a track record and a working product.'],
+deshi:['Local non-IT companies','Compliance and operations-heavy businesses that buy on advisory trust.','Diagnose one bottleneck, such as carbon-footprint tracking.','Package the repeated fix for a whole industry.'],
+local:['A B2B product for Bangladeshi industry','A candidate idea: carbon-footprint measurement and reporting.','Deliver it first as a paid service to learn the workflow.','Productize once several companies pay for the same thing.']};
+const cv=document.getElementById('mk_c'),x=cv.getContext('2d'),pick=document.getElementById('mk_pick'),$=i=>document.getElementById(i);
+let mode='later',sel='b2b',hover='',t=1,raf;
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function draw(){
+ const s=cv.clientWidth*(devicePixelRatio||1)/920;
+ cv.width=920*s;cv.height=500*s;x.setTransform(s,0,0,s,0,0);
+ for(const [id,,cx,cy,r,col,lab,ly,own] of C){
+  x.save();
+  x.globalAlpha=own?.3+.7*t:1-.3*t;
+  x.beginPath();x.arc(cx,cy,r+(id===hover?3:0),0,7);
+  x.fillStyle=col;x.fill();
+  x.setLineDash(own&&mode==='now'?[6,5]:[]);
+  x.lineWidth=id===sel?5:1.5;
+  x.strokeStyle=id===sel?getComputedStyle(document.body).color:'#1e293b';
+  x.stroke();
+  x.globalAlpha=own?.5+.5*t:1;
+  x.fillStyle='#0f172a';x.textAlign='center';
+  x.font=(own?'800 ':'600 ')+(r>150?22:17)+'px Inter,system-ui,sans-serif';
+  lab.forEach((l,i)=>x.fillText(l,cx,ly+i*(r>150?27:21)));
+  x.restore();
+ }
+}
+function info(){
+ const [h,d,now,later]=I[sel];
+ $('mk_t').textContent=h;$('mk_d').textContent=d;
+ $('mk_k').textContent=mode==='now'?'In days 1–60':'In the long run';
+ $('mk_v').textContent=mode==='now'?now:later;
+ document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));
+ [...pick.children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===sel));
+ draw();
+}
+function setMode(m){
+ mode=m;cancelAnimationFrame(raf);
+ const to=m==='later'?1:0;
+ if(calm)t=to;
+ info();
+ const step=()=>{t+=(to-t)*.15;if(Math.abs(to-t)<.01)t=to;draw();if(t!==to)raf=requestAnimationFrame(step)};
+ step();
+}
+function hit(e){
+ const b=cv.getBoundingClientRect(),px=(e.clientX-b.left)*920/b.width,py=(e.clientY-b.top)*500/b.height;
+ const c=[...C].reverse().find(c=>Math.hypot(px-c[2],py-c[3])<=c[4]);
+ return c?c[0]:'';
+}
+C.forEach(c=>{const b=document.createElement('button');b.dataset.id=c[0];b.textContent=c[1];b.onclick=()=>{sel=c[0];info()};pick.append(b)});
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
+cv.onclick=e=>{const h=hit(e);if(h){sel=h;info()}};
+cv.onmousemove=e=>{const h=hit(e);if(h!==hover){hover=h;draw()}};
+cv.onmouseleave=()=>{hover='';draw()};
+new ResizeObserver(draw).observe(cv);
+new MutationObserver(draw).observe(document.documentElement,{attributes:true});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);
+document.fonts.ready.then(draw);
+info();
+
+})();
+
+    // Slide 3: Toggle Offer Cards
+    function toggleOffer(card) {
+      const details = card.querySelector('.offer-details');
+      const indicator = card.querySelector('.toggle-indicator');
+      const isHidden = details.classList.contains('hidden');
+      details.classList.toggle('hidden', !isHidden);
+      indicator.textContent = isHidden ? '− Collapse' : '+ Expand';
+    }
+
+    // Slide 8: Interactive Roadmap Tabs
+    const weekData = {
+      w1: {
+        label: 'Week 1 • Alignment & Access',
+        title: 'Confirm Authority, ICP & Core Capacity',
+        desc: 'Align with leadership on target ICP, decision-making authority, pricing boundaries, CRM access, and DELCO IT’s hero delivery capacity so execution moves without friction.'
+      },
+      w2: {
+        label: 'Week 2 • Resource Diagnosis & Packaging',
+        title: 'Package RaaS Offers & Configure CRM',
+        desc: 'Audit internal engineers and creatives; package the Weekly Iterative Sprint, FDE rate card, and AI Due Diligence one-pagers; configure CRM pipeline stages.'
+      },
+      w34: {
+        label: 'Weeks 3–4 • List Building & Proof Setup',
+        title: 'Build Target Accounts & Creative POC Assets',
+        desc: 'Build initial target list across VC peers, Product Hunt/AppSumo/Futurepedia, and non-IT compliance leads; produce 5–10 reusable creative POC and video teardown templates.'
+      },
+      w56: {
+        label: 'Weeks 5–6 • Active Distribution & Outreach',
+        title: 'Launch Multi-Channel Advisory Outreach',
+        desc: 'Launch daily warm-network activations, signal-based outbound, and social POC distribution; log every reply, objection, and diagnostic call inside the CRM.'
+      },
+      w78: {
+        label: 'Weeks 7–8 • Conversion & Pipeline Handover',
+        title: 'Close Initial Pilots & Lock Fulfillment Workflow',
+        desc: 'Run diagnostic calls, pitch risk-reversed Week-1 trials/FDE pods, close initial pilots, and finalize the qualified 60-day lead pipeline (+1-week fulfillment buffer).'
+      }
+    };
+
+    document.querySelectorAll('.week-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        const w = weekData[tab.dataset.week];
+        document.querySelectorAll('.week-tab').forEach(t => {
+          t.className = 'week-tab px-4 py-2 rounded-xl text-xs font-bold transition ' +
+            (t === tab ? 'bg-emerald-500 text-slate-950' : 'bg-cardDark text-slate-300 border border-borderDark hover:border-emerald-500/50');
+        });
+        document.getElementById('weekPhaseLabel').textContent = w.label;
+        document.getElementById('weekTitle').textContent = w.title;
+        document.getElementById('weekDesc').textContent = w.desc;
+      });
+    });
+
+    // Initialize
+    updateSlideUI();
+  </script>
+</body>
+</html>
